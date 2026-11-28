@@ -1,0 +1,23 @@
+export default function Home() {
+  return (
+    <main style={{fontFamily: "Arial", textAlign: "center", padding: "30px"}}>
+      <header style={{background: "#073b2a", color: "white", padding: "30px"}}>
+        <h1>M’Bemba Market</h1>
+        <p>Le commerce sans frontières</p>
+      </header>
+
+      <h2>Bienvenue sur M’Bemba Market</h2>
+      <p>Découvrez des produits et des boutiques partout au Sénégal.</p>
+
+      <h2>Nos catégories</h2>
+      <p>👔 Vêtements</p>
+      <p>👟 Chaussures</p>
+      <p>🧴 Parfums</p>
+      <p>👜 Accessoires</p>
+      <p>🛒 Épicerie</p>
+
+      <h2>Vous êtes commerçant ?</h2>
+      <p>Rejoignez M’Bemba Market !</p>
+    </main>
+  );
+}
