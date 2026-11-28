@@ -1,23 +1,89 @@
+
+"use client";
+
+import { useState } from "react";
+
+type Product = {
+  name: string;
+  price: string;
+  category: string;
+  image: string;
+};
+
 export default function Home() {
+  const [products, setProducts] = useState<Product[]>([
+    { name: "Chemise homme", price: "5000", category: "Vêtements", image: "" },
+    { name: "Chaussures homme", price: "8000", category: "Chaussures", image: "" },
+    { name: "Parfum", price: "6000", category: "Parfums", image: "" },
+  ]);
+
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [category, setCategory] = useState("Vêtements");
+  const [image, setImage] = useState("");
+
+  function addProduct(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!name || !price) return;
+
+    setProducts([...products, { name, price, category, image }]);
+    setName("");
+    setPrice("");
+    setImage("");
+  }
+
   return (
-    <main style={{fontFamily: "Arial", textAlign: "center", padding: "30px"}}>
-      <header style={{background: "#073b2a", color: "white", padding: "30px"}}>
-        <h1>M’Bemba Market</h1>
-        <p>Le commerce sans frontières</p>
+    <main style={{ fontFamily: "Arial", padding: "20px", maxWidth: "900px", margin: "auto" }}>
+      <header style={{ background: "#073b2a", color: "white", padding: "25px", textAlign: "center" }}>
+        <h1>MBemba Store</h1>
+        <p>Le marché sénégalais en ligne</p>
       </header>
 
-      <h2>Bienvenue sur M’Bemba Market</h2>
-      <p>Découvrez des produits et des boutiques partout au Sénégal.</p>
+      <h2>Bienvenue sur MBemba Store</h2>
+      <p>Découvrez des produits partout au Sénégal.</p>
 
       <h2>Nos catégories</h2>
-      <p>👔 Vêtements</p>
-      <p>👟 Chaussures</p>
-      <p>🧴 Parfums</p>
-      <p>👜 Accessoires</p>
-      <p>🛒 Épicerie</p>
+      <p>👔 Vêtements　 👟 Chaussures　 🧴 Parfums</p>
+      <p>👜 Accessoires　 🛒 Épicerie</p>
 
-      <h2>Vous êtes commerçant ?</h2>
-      <p>Rejoignez M’Bemba Market !</p>
+      <h2>Nos produits</h2>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "15px" }}>
+        {products.map((product, index) => (
+          <div key={index} style={{ border: "1px solid #ddd", padding: "15px", borderRadius: "10px" }}>
+            {product.image ? (
+              <img src={product.image} alt={product.name} style={{ width: "100%", height: "140px", objectFit: "cover" }} />
+            ) : (
+              <div style={{ background: "#eee", height: "140px", display: "grid", placeItems: "center", fontSize: "40px" }}>🛍️</div>
+            )}
+            <h3>{product.name}</h3>
+            <p>{product.category}</p>
+            <strong>{product.price} FCFA</strong>
+          </div>
+        ))}
+      </div>
+
+      <h2>Ajouter un produit</h2>
+
+      <form onSubmit={addProduct} style={{ display: "grid", gap: "12px" }}>
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nom du produit" required style={{ padding: "12px" }} />
+        <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Prix en FCFA" type="number" required style={{ padding: "12px" }} />
+
+        <select value={category} onChange={(e) => setCategory(e.target.value)} style={{ padding: "12px" }}>
+          <option>Vêtements</option>
+          <option>Chaussures</option>
+          <option>Parfums</option>
+          <option>Accessoires</option>
+          <option>Épicerie</option>
+        </select>
+
+        <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Lien de la photo (facultatif)" style={{ padding: "12px" }} />
+
+        <button type="submit" style={{ background: "#073b2a", color: "white", padding: "14px", border: "none", borderRadius: "6px" }}>
+          Ajouter le produit
+        </button>
+      </form>
     </main>
   );
 }
