@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase } from './lib/supabase';
 
 const categories = ['Tout voir','Mode et vêtements','Chaussures','Parfums et beauté','Téléphones et accessoires','Maison et décoration','Alimentation et épicerie'];
 const samples = [
